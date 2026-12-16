@@ -1,0 +1,7 @@
+service/BillingService                        branches  22/22   100.0%  lines  25/25 
+service/ComplianceService                     branches  11/16    68.8%  lines  23/26 
+service/PaymentDeclinedException              branches   0/0      NaN%  lines   2/2  
+service/CustomerService                       branches  20/20   100.0%  lines  28/28 
+service/OrderService                          branches  26/26   100.0%  lines  43/43 
+service/InventoryService                      branches  26/30    86.7%  lines  45/48 
+SERVICE PACKAGE: branches 105/114 = 92.1%, lines 166/172 = 96.5%

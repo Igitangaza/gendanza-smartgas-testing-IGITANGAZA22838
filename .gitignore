@@ -1,0 +1,10 @@
+target/
+.vscode/
+.idea/
+*.class
+.DS_Store
+# contains the local database password - use database.properties.example
+database.properties
+0_PROGRESS_NOTES.txt
+# created by a VS Code extension, not part of the project
+.github/modernize/

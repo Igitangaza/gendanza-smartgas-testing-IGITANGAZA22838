@@ -1,0 +1,6 @@
+# GENDANZA SmartGas - Microsoft SQL Server connection
+# Copy this file to database.properties and write the password you used in the Docker command (README.md). Change them if your SQL Server is different.
+db.url=jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true
+db.name=GendanzaSmartGas
+db.user=sa
+db.password=CHANGE_ME

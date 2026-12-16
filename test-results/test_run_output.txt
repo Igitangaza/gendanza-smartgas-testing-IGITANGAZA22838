@@ -1,0 +1,106 @@
+?
+?? JUnit Platform Suite ?
+?? JUnit Jupiter ?
+?  ?? BillingPaymentsIntegrationTest ?
+?  ?  ?? IT-04 order total is billed correctly; a declined MoMo payment leaves it unpaid,... ?
+?  ?? SafetyComplianceIntegrationTest ?
+?  ?  ?? IT-05 overdue cylinders are blocked, never sold, and come back after a new inspe... ?
+?  ?? DatabaseIntegrationTest ?
+?  ?  ?? IT-DB: data saved in SQL Server is still there after the connection is closed an... ? Assumption failed: IT-DB skipped: SQL Server is not running (Cannot connect to SQL Server (jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true). Is it running? Start it with: docker start smartgas-sql   [No suitable driver found for jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true])
+?  ?? CustomerManagementIntegrationTest ?
+?  ?  ?? IT-01 register customers, place and pay orders, and read each customer's purchas... ?
+?  ?? OrderManagementIntegrationTest ?
+?  ?  ?? IT-02 place -> pay -> cancel moves the stock 30 -> 20 -> 30; a failed order rese... ?
+?  ?? FR-03 InventoryService - unit tests ?
+?  ?  ?? UT-03.1 availableStock counts only sellable cylinders of that size (SAF-01) ?
+?  ?  ?? UT-03.2 reserve takes exactly the available stock, refuses one more and skips ov... ?
+?  ?  ?? UT-03.3 restock accepts 1-500 cylinders at a time ?
+?  ?  ?  ?? restock 0 -> accepted = false ?
+?  ?  ?  ?? restock 1 -> accepted = true ?
+?  ?  ?  ?? restock 500 -> accepted = true ?
+?  ?  ?  ?? restock 501 -> accepted = false ?
+?  ?  ?? UT-03.4 isLowStock alerts when stock is below 20 ?
+?  ?     ?? 19 in stock -> low = true ?
+?  ?     ?? 20 in stock -> low = false ?
+?  ?     ?? 21 in stock -> low = false ?
+?  ?? FR-02 OrderService - unit tests ?
+?  ?  ?? UT-02.4 cancelOrder cancels only PENDING/CONFIRMED orders and releases their sto... ?
+?  ?  ?  ?? cancel from PENDING -> allowed = true ?
+?  ?  ?  ?? cancel from CONFIRMED -> allowed = true ?
+?  ?  ?  ?? cancel from DISPATCHED -> allowed = false ?
+?  ?  ?  ?? cancel from DELIVERED -> allowed = false ?
+?  ?  ?? UT-02.1 validateOrder accepts 6/12/15 kg and quantity 1-50 ?
+?  ?  ?  ?? 6 kg x 1 -> true ?
+?  ?  ?  ?? 15 kg x 50 -> true ?
+?  ?  ?  ?? 12 kg x 0 -> false ?
+?  ?  ?  ?? 12 kg x 51 -> false ?
+?  ?  ?  ?? 7 kg x 10 -> false ?
+?  ?  ?? UT-02.2 placeOrder saves a PENDING order with its total; a failed order reserves... ?
+?  ?  ?? UT-02.3 changeStatus allows only valid status changes ?
+?  ?     ?? PENDING -> CONFIRMED allowed = true ?
+?  ?     ?? CONFIRMED -> DISPATCHED allowed = true ?
+?  ?     ?? DISPATCHED -> DELIVERED allowed = true ?
+?  ?     ?? PENDING -> CANCELLED allowed = true ?
+?  ?     ?? PENDING -> DELIVERED allowed = false ?
+?  ?     ?? DELIVERED -> PENDING allowed = false ?
+?  ?? FR-05 ComplianceService - unit tests ?
+?  ?  ?? UT-05.3 blockOverdue blocks overdue cylinders in the depot and leaves the others ?
+?  ?  ?? UT-05.2 isOverdue only when today is after the due date ?
+?  ?  ?  ?? today 2026-11-09 -> overdue false ?
+?  ?  ?  ?? today 2026-11-10 -> overdue false ?
+?  ?  ?  ?? today 2026-11-11 -> overdue true ?
+?  ?  ?? UT-05.1 nextInspectionDate = last inspection + 12 months ?
+?  ?     ?? inspected 2025-11-10 -> next 2026-11-10 ?
+?  ?     ?? inspected 2024-02-29 -> next 2025-02-28 ?
+?  ?? FR-01 CustomerService - unit tests ?
+?  ?  ?? UT-01.2 validatePhone accepts 10 digits starting 078/079/072/073 ?
+?  ?  ?  ?? "0781234567" -> true ?
+?  ?  ?  ?? "0741234567" -> false ?
+?  ?  ?  ?? "078123456" -> false ?
+?  ?  ?  ?? "07812345678" -> false ?
+?  ?  ?  ?? "078123456a" -> false ?
+?  ?  ?  ?? "null" -> false ?
+?  ?  ?? UT-01.3 register creates C001; refuses a duplicate phone and invalid data ?
+?  ?  ?? UT-01.4 getPurchaseHistory returns the customer's orders, oldest first ?
+?  ?  ?? UT-01.1 validateName accepts 2-50 letters only ?
+?  ?     ?? "A" -> false ?
+?  ?     ?? "Al" -> true ?
+?  ?     ?? "AbcdefghijAbcdefghijAbcdefghijAbcdefghijAbcdefghij" -> true ?
+?  ?     ?? "AbcdefghijAbcdefghijAbcdefghijAbcdefghijAbcdefghijA" -> false ?
+?  ?     ?? "Eddy2" -> false ?
+?  ?     ?? "null" -> false ?
+?  ?? InventoryTrackingIntegrationTest ?
+?  ?  ?? IT-03 orders lower the stock, the low-stock alert fires below 20 and clears afte... ?
+?  ?? FR-04 BillingService - unit tests ?
+?     ?? UT-04.5b processPayment refuses a declined MoMo payment, a second payment, missi... ?
+?     ?? UT-04.1 subtotal = unit price x quantity; refuses a missing size or quantity 0 ?
+?     ?? UT-04.2 applyBulkDiscount takes 5% off from 10 cylinders ?
+?     ?  ?? 81000 RWF for 9 cylinders -> 81000 RWF ?
+?     ?  ?? 90000 RWF for 10 cylinders -> 85500 RWF ?
+?     ?  ?? 99000 RWF for 11 cylinders -> 94050 RWF ?
+?     ?? UT-04.4 calculateTotal = subtotal, then discount, then delivery fee ?
+?     ?  ?? 6 kg x 1 = 10000 RWF ?
+?     ?  ?? 6 kg x 11 = 95050 RWF ?
+?     ?  ?? 12 kg x 6 = 102000 RWF ?
+?     ?  ?? 12 kg x 10 = 161500 RWF ?
+?     ?? UT-04.3 deliveryFee is 1,000 RWF, free from 100,000 RWF ?
+?     ?  ?? 99999 RWF -> fee 1000 RWF ?
+?     ?  ?? 100000 RWF -> fee 0 RWF ?
+?     ?  ?? 100001 RWF -> fee 0 RWF ?
+?     ?? UT-04.5a processPayment records a confirmed MoMo payment or a cash payment and c... ?
+?? JUnit Vintage ?
+
+Test run finished after 1213 ms
+[        26 containers found      ]
+[         0 containers skipped    ]
+[        26 containers started    ]
+[         0 containers aborted    ]
+[        26 containers successful ]
+[         0 containers failed     ]
+[        64 tests found           ]
+[         0 tests skipped         ]
+[        64 tests started         ]
+[         1 tests aborted         ]
+[        63 tests successful      ]
+[         0 tests failed          ]
+

@@ -1,0 +1,17 @@
+=== GENDANZA SmartGas 1.0 ===
+Choose: Name: Phone (07XXXXXXXX): Distance from depot (km): Registered C001 Eddy Samuel (0781234567)
+Choose: Customer ID (e.g. C001): Size (6/12/15 kg): Quantity (1-50): ----- INVOICE ORD-0001 -----
+Customer : C001
+Item     : 10 x 12 kg @ 17000 RWF
+Total    : 161500 RWF (discount and delivery included)
+Status   : PENDING - pay with option 3
+Choose: Order ID (e.g. ORD-0001): Method (MOMO/CASH): MoMo phone: Paid 161500 RWF by MOMO. Order is now CONFIRMED.
+Choose: Order ID: New status (CONFIRMED/DISPATCHED/DELIVERED): Order is now: ORD-0001 C001 10 x 12 kg = 161500 RWF [DISPATCHED]
+Choose: Order ID: New status (CONFIRMED/DISPATCHED/DELIVERED): Order is now: ORD-0001 C001 10 x 12 kg = 161500 RWF [DELIVERED]
+Choose: Customer ID (e.g. C001): Size (6/12/15 kg): Quantity (1-50): ERROR: Size must be 6, 12 or 15 kg and quantity 1-50
+Choose: Blocked (inspection overdue): [GZ-000116, GZ-000117, GZ-000118]
+Choose:   6 kg: 60
+  12 kg: 30
+  15 kg: 15  LOW STOCK
+Choose: Customer ID:   ORD-0001 C001 10 x 12 kg = 161500 RWF [DELIVERED]
+Choose: Goodbye.
